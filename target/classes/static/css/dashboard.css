@@ -1,0 +1,131 @@
+/* =============================================
+   AI Blood Bank — Dashboard CSS
+   ============================================= */
+
+/* =============================================
+   STAT CARDS
+   ============================================= */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+}
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+}
+.stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blood-red), transparent);
+}
+
+.stat-icon {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.stat-blue   { background: rgba(52,152,219,0.15); color: #3498db; }
+.stat-red    { background: rgba(192,57,43,0.2);   color: #ff4444; }
+.stat-orange { background: rgba(243,156,18,0.15); color: #f39c12; }
+.stat-green  { background: rgba(46,204,113,0.15); color: #2ecc71; }
+
+.stat-info { flex: 1; }
+.stat-number { font-size: 1.8rem; font-weight: 800; line-height: 1; margin-bottom: 0.2rem; }
+.stat-label  { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-trend { font-size: 0.8rem; }
+.trend-up   { color: #2ecc71; }
+.trend-down { color: #e74c3c; }
+.stat-badge {
+    position: absolute; bottom: 0.75rem; right: 0.75rem;
+    background: rgba(243,156,18,0.2); border: 1px solid rgba(243,156,18,0.3);
+    color: #f39c12; padding: 0.15rem 0.5rem; border-radius: 10px; font-size: 0.7rem;
+}
+
+/* Mini Stat Cards */
+.mini-stat-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.25rem; text-align: center; transition: var(--transition);
+}
+.mini-stat-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+.mini-stat-card > i { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+.mini-stat-num { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem; }
+.mini-stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* =============================================
+   CHART CARDS
+   ============================================= */
+.chart-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; height: 100%;
+}
+.chart-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+.chart-card-header h5 { font-size: 0.95rem; font-weight: 700; margin: 0; }
+.btn-chart-action {
+    font-size: 0.78rem; color: var(--blood-red);
+    background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.3);
+    padding: 0.25rem 0.75rem; border-radius: 20px; transition: var(--transition);
+}
+.btn-chart-action:hover { background: rgba(192,57,43,0.2); }
+
+/* Alert items in low stock card */
+.alert-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+}
+.alert-item:last-child { border-bottom: none; }
+
+/* =============================================
+   AI PREDICTION CARDS
+   ============================================= */
+.ai-prediction-card {
+    border-radius: var(--radius-sm); padding: 1rem;
+    border: 1px solid; transition: var(--transition);
+}
+.ai-prediction-card:hover { transform: translateY(-3px); }
+
+.ai-low      { background: rgba(46,204,113,0.08);  border-color: rgba(46,204,113,0.3);  }
+.ai-medium   { background: rgba(243,156,18,0.08);  border-color: rgba(243,156,18,0.3);  }
+.ai-high     { background: rgba(231,76,60,0.08);   border-color: rgba(231,76,60,0.3);   }
+.ai-critical { background: rgba(139,0,0,0.15);     border-color: rgba(192,57,43,0.5); animation: criticalGlow 2s infinite; }
+
+@keyframes criticalGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+    50% { box-shadow: 0 0 15px 3px rgba(192,57,43,0.3); }
+}
+
+.pred-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.pred-group  { font-size: 1.5rem; font-weight: 800; color: #ff4444; }
+.pred-risk   { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 0.2rem 0.5rem; border-radius: 10px; }
+.ai-low    .pred-risk { background: rgba(46,204,113,0.2);  color: #2ecc71; }
+.ai-medium .pred-risk { background: rgba(243,156,18,0.2);  color: #f39c12; }
+.ai-high   .pred-risk { background: rgba(231,76,60,0.2);   color: #e74c3c; }
+.ai-critical .pred-risk { background: rgba(139,0,0,0.3);   color: #ff4444; }
+
+.pred-stock { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.pred-days  { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+.pred-donors { font-size: 0.8rem; color: var(--text-muted); }
+
+/* =============================================
+   QUICK ACTIONS
+   ============================================= */
+.quick-action-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1rem 0.5rem;
+    text-align: center; transition: var(--transition); font-size: 0.8rem; color: var(--text-secondary);
+    height: 100%;
+}
+.quick-action-btn i { font-size: 1.3rem; color: var(--blood-red); }
+.quick-action-btn:hover {
+    background: rgba(192,57,43,0.1); border-color: var(--border-hover);
+    color: #fff; transform: translateY(-3px);
+}

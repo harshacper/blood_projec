@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AI Blood Bank & Student Management System</title>
+    <meta name="description" content="Advanced AI-powered Blood Bank Management System for educational institutions"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; }
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0000 0%, #3d0000 30%, #8b0000 60%, #c0392b 100%);
+            position: relative;
+            display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(220,20,60,0.3) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 30%, rgba(139,0,0,0.4) 0%, transparent 50%);
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, #0a0a0a);
+        }
+        .floating-drops {
+            position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+        }
+        .drop {
+            position: absolute;
+            width: 8px; height: 12px;
+            background: rgba(255,50,50,0.4);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatDrop 8s infinite;
+        }
+        @keyframes floatDrop {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        .nav-home { background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); padding: 1rem 2rem; }
+        .brand-text { font-size: 1.4rem; font-weight: 800; color: #ff4444; letter-spacing: -0.5px; }
+        .brand-text span { color: #fff; }
+        .hero-badge { background: rgba(220,20,60,0.2); border: 1px solid rgba(220,20,60,0.5);
+            color: #ff6b6b; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+            display: inline-block; margin-bottom: 1.5rem; }
+        .hero-title { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero-title .highlight { color: #ff4444; }
+        .hero-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 500px; margin-bottom: 2rem; }
+        .btn-hero-primary { background: linear-gradient(135deg, #c0392b, #8b0000); border: none;
+            color: #fff; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(192,57,43,0.5); transition: all 0.3s;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(192,57,43,0.7); color: #fff; }
+        .btn-hero-outline { background: transparent; border: 2px solid rgba(255,255,255,0.3);
+            color: #fff; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+        .btn-hero-outline:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
+        .hero-stat { text-align: center; }
+        .hero-stat .num { font-size: 2rem; font-weight: 800; color: #ff4444; }
+        .hero-stat .label { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .blood-drop-main {
+            width: 220px; height: 280px;
+            background: linear-gradient(135deg, rgba(220,20,60,0.8), rgba(139,0,0,1));
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 80px rgba(220,20,60,0.5), inset 0 0 30px rgba(255,255,255,0.1);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 80px rgba(220,20,60,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 120px rgba(220,20,60,0.8); }
+        }
+        .blood-drop-main i { font-size: 5rem; color: rgba(255,255,255,0.9); }
+        .ring-1, .ring-2 {
+            position: absolute; border-radius: 50%; border: 1px solid rgba(220,20,60,0.3); animation: ripple 3s ease-out infinite;
+        }
+        .ring-1 { width: 300px; height: 300px; animation-delay: 0s; }
+        .ring-2 { width: 400px; height: 400px; animation-delay: 1s; }
+        @keyframes ripple { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+
+        .features-section { background: #111; padding: 5rem 0; }
+        .section-title { font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 1rem; }
+        .section-subtitle { color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 4rem; }
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a, #222);
+            border: 1px solid rgba(139,0,0,0.3);
+            border-radius: 16px; padding: 2rem; height: 100%;
+            transition: all 0.3s; cursor: default;
+        }
+        .feature-card:hover { transform: translateY(-8px); border-color: #c0392b; box-shadow: 0 20px 40px rgba(192,57,43,0.2); }
+        .feature-icon {
+            width: 60px; height: 60px; border-radius: 12px;
+            background: linear-gradient(135deg, rgba(192,57,43,0.2), rgba(139,0,0,0.3));
+            border: 1px solid rgba(192,57,43,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: #ff4444; margin-bottom: 1.5rem;
+        }
+        .feature-card h4 { font-weight: 700; margin-bottom: 0.75rem; }
+        .feature-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+
+        .blood-stock-section { background: #0d0d0d; padding: 4rem 0; }
+        .stock-card {
+            background: linear-gradient(135deg, #1a0000, #2d0000);
+            border: 1px solid rgba(139,0,0,0.4); border-radius: 12px;
+            padding: 1.5rem; text-align: center; transition: all 0.3s;
+        }
+        .stock-card:hover { transform: translateY(-4px); border-color: #c0392b; }
+        .stock-group { font-size: 1.8rem; font-weight: 800; color: #ff4444; }
+        .stock-units { font-size: 2.5rem; font-weight: 700; }
+        .stock-status { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.5rem; }
+        .stock-status.adequate { color: #2ecc71; }
+        .stock-status.moderate { color: #f39c12; }
+        .stock-status.low { color: #e74c3c; }
+        .stock-status.critical { color: #c0392b; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+        footer { background: #0a0a0a; border-top: 1px solid rgba(139,0,0,0.3); padding: 2rem 0; text-align: center; color: rgba(255,255,255,0.4); }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav-home sticky-top">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="brand-text"><i class="fa-solid fa-droplet me-2"></i>Blood<span>Bank AI</span></div>
+        <div class="d-flex gap-3 align-items-center">
+            <a href="#features" class="text-white-50 text-decoration-none d-none d-md-inline">Features</a>
+            <a href="#blood-availability" class="text-white-50 text-decoration-none d-none d-md-inline">Availability</a>
+            <a th:href="@{/login}" class="btn btn-sm" style="background:#c0392b;color:#fff;border-radius:50px;padding:0.4rem 1.2rem;font-weight:600;">
+                Admin Login <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="floating-drops">
+        <div class="drop" style="left:10%;animation-delay:0s;animation-duration:9s;"></div>
+        <div class="drop" style="left:25%;animation-delay:2s;animation-duration:7s;width:5px;height:8px;"></div>
+        <div class="drop" style="left:50%;animation-delay:4s;animation-duration:11s;"></div>
+        <div class="drop" style="left:70%;animation-delay:1s;animation-duration:8s;width:6px;height:9px;"></div>
+        <div class="drop" style="left:85%;animation-delay:3s;animation-duration:10s;"></div>
+    </div>
+    <div class="container position-relative" style="z-index:2;">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-badge"><i class="fas fa-robot me-2"></i>AI-Powered Blood Bank System</div>
+                <h1 class="hero-title">
+                    Save Lives with <span class="highlight">Intelligent</span> Blood Management
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced AI-driven platform for managing blood donations, tracking stock levels, 
+                    and connecting eligible donors with patients in need.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a th:href="@{/login}" class="btn-hero-primary">
+                        <i class="fas fa-shield-halved"></i> Admin Dashboard
+                    </a>
+                    <a href="#features" class="btn-hero-outline">
+                        <i class="fas fa-circle-play"></i> Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num">8</div>
+                        <div class="label">Blood Groups</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num" th:text="${totalUnits != null ? totalUnits + '+' : '0+'}">0+</div>
+                        <div class="label">Units Available</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">AI</div>
+                        <div class="label">Predictions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-flex justify-content-center mt-5 mt-lg-0">
+                <div class="hero-visual">
+                    <div class="ring-1"></div>
+                    <div class="ring-2"></div>
+                    <div class="blood-drop-main">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <h2 class="section-title">Powerful <span style="color:#ff4444;">AI Features</span></h2>
+        <p class="section-subtitle">Everything you need to manage a modern blood bank efficiently</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h4>AI Blood Prediction</h4>
+                    <p>Machine learning algorithms analyze historical data to predict blood shortages before they happen.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h4>Smart Donor Matching</h4>
+                    <p>AI-powered compatibility matching connects eligible donors to patients based on blood group compatibility.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                    <h4>Emergency Prioritization</h4>
+                    <p>Intelligent priority scoring ensures critical requests get immediate attention based on urgency and blood type rarity.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h4>Smart Notifications</h4>
+                    <p>Automated reminders for eligible donors and real-time low stock alerts to administrators.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h4>Duplicate Detection</h4>
+                    <p>AI algorithms detect duplicate donor registrations using phone, email, and name similarity matching.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Real-time charts showing blood trends, monthly donations, and predictive shortage reports.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blood Availability Section -->
+<section class="blood-stock-section" id="blood-availability">
+    <div class="container">
+        <h2 class="section-title">Live Blood <span style="color:#ff4444;">Availability</span></h2>
+        <p class="section-subtitle">Real-time blood stock levels</p>
+        <div class="row g-3">
+            <div class="col-6 col-md-3" th:each="stock : ${bloodStocks}">
+                <div class="stock-card">
+                    <div class="stock-group" th:text="${stock.bloodGroup}">A+</div>
+                    <div class="stock-units" th:text="${stock.availableUnits}">0</div>
+                    <div class="text-white-50 small">Units</div>
+                    <div class="stock-status"
+                         th:classappend="${stock.stockStatus == 'ADEQUATE'} ? 'adequate' : (${stock.stockStatus == 'MODERATE'} ? 'moderate' : (${stock.stockStatus == 'LOW'} ? 'low' : 'critical'))"
+                         th:text="${stock.stockStatus}">ADEQUATE</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a th:href="@{/login}" class="btn-hero-primary" style="display:inline-flex;">
+                <i class="fas fa-right-to-bracket me-2"></i> Login to Manage Blood Bank
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p class="mb-1"><i class="fa-solid fa-droplet text-danger me-2"></i><strong>AI Blood Bank & Student Management System</strong></p>
+        <p class="small">Built with Spring Boot, MySQL, Thymeleaf & Bootstrap 5 | Final Year Engineering Project</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
