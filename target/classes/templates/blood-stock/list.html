@@ -56,24 +56,15 @@
         <div class="row g-4 mb-4">
             <div class="col-md-3" th:each="stock : ${stocks}">
                 <div class="blood-stock-card"
-                     th:classappend="${stock.stockStatus == 'CRITICAL'} ? 'stock-critical' : (${stock.stockStatus == 'LOW'} ? 'stock-low' : (${stock.stockStatus == 'MODERATE'} ? 'stock-moderate' : 'stock-adequate'))">
+                     th:classappend="${stock.stockStatus == 'CRITICAL' ? 'stock-critical' : (stock.stockStatus == 'LOW' ? 'stock-low' : (stock.stockStatus == 'MODERATE' ? 'stock-moderate' : 'stock-adequate'))}">
                     <div class="stock-card-header">
                         <span class="stock-blood-group" th:text="${stock.bloodGroup}">A+</span>
-                        <span class="stock-status-badge" th:text="${stock.stockStatus}">ADEQUATE</span>
                     </div>
-                    <div class="stock-card-units">
-                        <span th:text="${stock.availableUnits}">0</span>
-                        <span class="units-label">units</span>
-                    </div>
-                    <div class="stock-progress">
-                        <div class="stock-progress-bar" th:style="'width:' + (stock.availableUnits > 50 ? 100 : stock.availableUnits * 2) + '%'"></div>
-                    </div>
-                    <div class="stock-card-footer">
-                        <a th:href="@{/blood-stock/{id}/edit(id=${stock.id})}" class="btn-stock-edit"><i class="fas fa-pen"></i></a>
-                        <form th:action="@{/blood-stock/{id}/delete(id=${stock.id})}" method="post" class="d-inline">
-                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                            <button type="submit" class="btn-stock-delete" onclick="return confirm('Remove this blood stock entry?')"><i class="fas fa-trash"></i></button>
-                        </form>
+                    <div class="stock-percent-display">
+                        <div class="stock-progress">
+                            <div class="stock-progress-bar" th:style="${'width:' + (stock.availableUnits > 50 ? 100 : stock.availableUnits * 2) + '%'}"></div>
+                        </div>
+                        <div class="stock-percent-label mt-2"><span th:text="${stock.availableUnits > 50 ? 100 : stock.availableUnits * 2}">0</span><span>%</span></div>
                     </div>
                 </div>
             </div>

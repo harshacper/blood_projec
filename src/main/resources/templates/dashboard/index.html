@@ -215,7 +215,7 @@
                     <div class="row g-3">
                         <div class="col-md-3" th:each="pred : ${predictions}">
                             <div class="ai-prediction-card"
-                                 th:classappend="${pred.riskLevel == 'CRITICAL'} ? 'ai-critical' : (${pred.riskLevel == 'HIGH'} ? 'ai-high' : (${pred.riskLevel == 'MEDIUM'} ? 'ai-medium' : 'ai-low'))">
+                                 th:classappend="${pred.riskLevel == 'CRITICAL' ? 'ai-critical' : (pred.riskLevel == 'HIGH' ? 'ai-high' : (pred.riskLevel == 'MEDIUM' ? 'ai-medium' : 'ai-low'))}">
                                 <div class="pred-header">
                                     <span class="pred-group" th:text="${pred.bloodGroup}">A+</span>
                                     <span class="pred-risk" th:text="${pred.riskLevel}">LOW</span>

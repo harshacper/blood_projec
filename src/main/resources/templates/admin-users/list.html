@@ -132,7 +132,7 @@
                                     </td>
                                     <td th:text="${admin.email}"></td>
                                     <td>
-                                        <span class="badge" th:classappend="${admin.role == 'ROLE_SUPER_ADMIN'} ? 'bg-danger' : ${admin.role == 'ROLE_ADMIN'} ? 'bg-primary' : 'bg-info'" th:text="${admin.role.replace('ROLE_', '')}"></span>
+                                        <span class="badge" th:classappend="${admin.role == 'ROLE_SUPER_ADMIN' ? 'bg-danger' : (admin.role == 'ROLE_ADMIN' ? 'bg-primary' : 'bg-info')}" th:text="${admin.role.replace('ROLE_', '')}"></span>
                                     </td>
                                     <td>
                                         <span class="badge" th:classappend="${admin.enabled} ? 'bg-success' : 'bg-secondary'" th:text="${admin.enabled} ? 'Active' : 'Disabled'"></span>

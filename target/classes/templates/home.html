@@ -266,7 +266,7 @@
                     <div class="stock-units" th:text="${stock.availableUnits}">0</div>
                     <div class="text-white-50 small">Units</div>
                     <div class="stock-status"
-                         th:classappend="${stock.stockStatus == 'ADEQUATE'} ? 'adequate' : (${stock.stockStatus == 'MODERATE'} ? 'moderate' : (${stock.stockStatus == 'LOW'} ? 'low' : 'critical'))"
+                         th:classappend="${stock.stockStatus == 'ADEQUATE' ? 'adequate' : (stock.stockStatus == 'MODERATE' ? 'moderate' : (stock.stockStatus == 'LOW' ? 'low' : 'critical'))}"
                          th:text="${stock.stockStatus}">ADEQUATE</div>
                 </div>
             </div>

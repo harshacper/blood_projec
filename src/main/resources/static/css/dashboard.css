@@ -117,6 +117,86 @@
 /* =============================================
    QUICK ACTIONS
    ============================================= */
+/* =============================================
+   BLOOD PERCENTAGE INDICATORS
+   ============================================= */
+.blood-percentage-container {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.5rem; background: rgba(255,255,255,0.02);
+    border-radius: var(--radius-sm);
+}
+
+.blood-percent-bar {
+    flex: 1; height: 24px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; position: relative;
+}
+
+.blood-percent-fill {
+    height: 100%; background: linear-gradient(90deg, var(--blood-red), var(--blood-dark));
+    border-radius: 3px; transition: width 0.4s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; color: #fff;
+    position: relative; overflow: hidden;
+}
+
+.blood-percent-fill::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.2) 50%,
+        rgba(255,255,255,0) 100%);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.blood-percent-text {
+    font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);
+    min-width: 45px; text-align: right;
+}
+
+/* Blood Stock Status Indicator */
+.blood-status-indicator {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem;
+    font-weight: 700; text-transform: uppercase;
+}
+
+.blood-status-adequate {
+    background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3);
+}
+
+.blood-status-moderate {
+    background: rgba(243,156,18,0.15); color: #f39c12; border: 1px solid rgba(243,156,18,0.3);
+}
+
+.blood-status-low {
+    background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3);
+    animation: pulse-warning 1.5s infinite;
+}
+
+.blood-status-critical {
+    background: rgba(139,0,0,0.2); color: #ff4444; border: 1px solid rgba(192,57,43,0.5);
+    animation: pulse-critical 1s infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes pulse-critical {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(192,57,43, 0); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 3px rgba(192,57,43, 0.2); }
+}
+
+/* =============================================
+   QUICK ACTIONS
+   ============================================= */
 .quick-action-btn {
     display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
     background: rgba(255,255,255,0.03); border: 1px solid var(--border);
